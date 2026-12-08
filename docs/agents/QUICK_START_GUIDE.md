@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 22.22.2 or newer (CI runs Node 24)
+- Node.js 26 (`.nvmrc` and CI; Vercel reads `engines.node` `26.x`)
 - npm
 - Optional Vercel CLI for authenticated platform work
 
