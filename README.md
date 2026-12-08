@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Requires Node.js 22.22.2 or newer (`.nvmrc` pins 24). Open `http://localhost:3000`.
+Requires Node.js 26 (`.nvmrc` pins 26, and `engines.node` is `26.x`, which is the major Vercel deploys). Open `http://localhost:3000`.
 
 ## Environment
 

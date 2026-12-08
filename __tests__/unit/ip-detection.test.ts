@@ -14,12 +14,31 @@ afterEach(() => {
 });
 
 describe("request observation", () => {
-  it("uses Vercel's trusted IP and ignores an injected Cloudflare header", () => {
+  it("uses Vercel's x-real-ip and ignores other forwarded headers", () => {
     vi.stubEnv("VERCEL", "1");
     const result = observeRequest(
       request({
         "x-real-ip": "203.0.113.7",
+        "x-vercel-forwarded-for": "198.51.100.20",
         "cf-connecting-ip": "1.1.1.1",
+        "x-forwarded-for": "8.8.8.8",
+      }),
+    );
+
+    expect(result.ip).toBe("203.0.113.7");
+    expect(result.provenance).toEqual({
+      provider: "vercel",
+      header: "x-real-ip",
+      trusted: true,
+      forwarded: true,
+    });
+  });
+
+  it("canonicalizes an IPv4-mapped Vercel address without trusting x-forwarded-for", () => {
+    vi.stubEnv("VERCEL", "1");
+    const result = observeRequest(
+      request({
+        "x-real-ip": "::ffff:203.0.113.7",
         "x-forwarded-for": "8.8.8.8",
       }),
     );

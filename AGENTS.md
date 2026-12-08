@@ -81,9 +81,9 @@ npm run format
 npm audit
 ```
 
-Known audit exception (2026-10-11): `braces` → `micromatch` → `fast-glob` → `@next/eslint-plugin-next` (dev-only, lint-time globbing of repo files). No non-downgrade fix exists; re-check on each `eslint-config-next` release. Treat any other high/critical finding as blocking.
+Audit rechecked 2026-12-08 (Next.js 16.5.1, `eslint-config-next` 16.5.1): `npm audit` reports no vulnerabilities. The dev-only `braces` → `micromatch` → `fast-glob` → `@next/eslint-plugin-next` chain is still installed and is no longer flagged. Re-check on each `eslint-config-next` release. Treat any high or critical finding as blocking.
 
-Held-back majors (2026-10-11): ESLint 10 (react/import/jsx-a11y plugins in `eslint-config-next` list ESLint ≤9) and TypeScript 7 (`typescript-eslint` rejects it). Revisit when those ship support.
+Held-back majors (2026-12-08): ESLint 10 (`eslint-plugin-react`, `eslint-plugin-import`, and `eslint-plugin-jsx-a11y` declare ESLint ≤9; ESLint 9.39.5 is the newest 9.x and npm warns that it is deprecated), TypeScript 7 (`typescript-eslint` requires TypeScript `<6.1.0`), Framer Motion 15, jsdom 31, and `@testing-library/jest-dom` 8. Node.js stays on 26.x, the major Vercel selects for this app. Revisit the others when upstream support lands.
 
 Coverage thresholds apply to critical pure modules. UI changes also require browser verification at desktop and 390px, checking overflow, console errors, async states, and accessible names.
 

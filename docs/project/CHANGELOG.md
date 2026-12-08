@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Maintenance update with no product or privacy change. Lockfile ranges now resolve to Next.js 16.5.1, React 19.3.1, `@vercel/functions` 3.12.2, Tailwind CSS 4.3.5, Vitest 5.1.2, and the other current minor/patch releases. `@vercel/functions` still reads only `x-real-ip` (the 3.10.4 fix stops `ipAddress()` from throwing on some Next.js header adapters). The `postcss` override is 8.5.34. `npm audit` reports no vulnerabilities.
+- The Vercel Node.js major is pinned with `engines.node` `26.x`. The previous `>=22.22.2` range already selected Node.js 26 on Vercel; the pin keeps that major from floating when a newer one is added. CI, `.nvmrc`, `@types/node` 26, and the optional Docker image (`node:26-alpine`) match it. GitHub Actions are pinned to `actions/checkout` v7.0.1 and `actions/setup-node` v7.1.0, still on Node.js 26.
+- On Vercel, tests now also assert that `x-vercel-forwarded-for` does not replace `x-real-ip`, and that an IPv4-mapped address in `x-real-ip` is stored as IPv4.
+- Still held back: ESLint 10 (the React, import, and jsx-a11y plugins in `eslint-config-next` declare ESLint ≤9), TypeScript 7 (`typescript-eslint` requires TypeScript `<6.1.0`), Framer Motion 15, jsdom 31, and `@testing-library/jest-dom` 8.
 - Fixed the theme toggle: the sun/moon icon followed the operating-system setting instead of the page theme (Tailwind 4 applies `dark:` by `prefers-color-scheme`), so it showed the wrong icon after choosing a theme that differed from the OS, and with a dark OS the first click did nothing because the code compared the "system" setting rather than the resolved theme. Added a `dark` custom variant that follows the `.dark` class, used the resolved theme, and added browser tests for both OS settings (they fail on the old code).
 - Removed the unused `tailwind.config.ts` (Tailwind 4 does not load it; the built CSS is byte-identical without it), the unused `tailwindcss-animate` dev dependency, and the unused Next.js starter SVGs in `public/`.
 - Added Dependabot (npm grouped weekly, GitHub Actions, Docker; ESLint and TypeScript majors held back) and pinned the GitHub Actions in the workflows to commit SHAs.
